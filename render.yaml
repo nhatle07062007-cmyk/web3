@@ -4,6 +4,11 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
+    healthCheckPath: /voila/static/voila.js
     startCommand: >-
+      jupyter trust app.ipynb &&
       voila app.ipynb --no-browser
       --Voila.ip=0.0.0.0 --Voila.port=$PORT
+      --Voila.tornado_settings="{'allow_origin':'*'}"
+      --MappingKernelManager.cull_idle_timeout=60
+      --ExecutePreprocessor.timeout=120
